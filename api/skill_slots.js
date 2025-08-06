@@ -1,18 +1,18 @@
 import express from "express";
 import requireBody from "#middleware/requireBody";
-import { linkSkillsToCharacters} from "#db/queries/character_skills";
+import { linkSkillsToCharacters} from "#db/queries/skill_slots";
 
-const router = express.Router();
+const skillsRouter = express.Router();
 
 
-router
+skillsRouter
 .route("/")
 .get(async (req, res) => {
-  const skills = await getCharracterSkillsById(req.skill.userId);
+  const skills = await getSkillSlotsById(req.skill.slotId);
   res.send(skills)
 })
 
-router
+skillsRouter
 .param("/:id", async(req, res, next, id) => {
   const order = await getCharracterSkillsById(id);
   if(!characterSkills) return res.status(404).send("character skills not found")
@@ -20,7 +20,7 @@ router
   next()
 });
 
-router
+skillsRouter
 .route("/:id").get((req, res) => {
   if (req.user.id !== req.characterSkills.userId) {
     return res.status(403).send("you are not authorized to view these character skills")
@@ -28,7 +28,7 @@ router
   res.send(req.characterSkills)
 });
 
-router
+skillsRouter
 .route(`/:id`)
   .post( requireBody(["skillId", "characterId"]),
     async (request, response) => {
@@ -39,5 +39,5 @@ router
   )
 
 
-export default router;
+export default skillsRouter;
 

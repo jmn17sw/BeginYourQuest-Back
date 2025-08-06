@@ -1,14 +1,14 @@
 import db from "#db/client"
 
-export async function createSkill(name, magicPoints, damage, description) {
+export async function createSkill(name,slotType, magicPoints, damage, description) {
   const SQL = `
-  INSERT INTO skills (name, magic_points, damage, description)
+  INSERT INTO skills (name, slot_type magic_points, damage, description)
   VALUES ($1, $2, $3, $4)
   RETURNING *;
   `;
 
 const { 
-  rows: [skill] } = await db.query(SQL, [name, magicPoints, damage, description]);
+  rows: [skill] } = await db.query(SQL, [name, slotType, magicPoints, damage, description]);
   return skill
 }
 
@@ -30,10 +30,10 @@ export async function getSkillById(id) {
   return skill;
 }
 
-export async function updateSkillById(id, name, magicPoints, damage, description) {
+export async function updateSkillById(id, slotType, name, magicPoints, damage, description) {
   const SQL = ` 
-  UPDATE skills SET name=$2, magic_points=$3, damage=$4, description=$5 WHERE id=$1 RETURNING *`;
-  const { rows: [skill] } = await db.query(SQL, [id, name, magicPoints, damage, description]);
+  UPDATE skills SET name=$2, slot_type=$3, magic_points=$4, damage=$5, description=$6 WHERE id=$1 RETURNING *`;
+  const { rows: [skill] } = await db.query(SQL, [id, name, slotType, magicPoints, damage, description]);
 return skill;
 }
 
